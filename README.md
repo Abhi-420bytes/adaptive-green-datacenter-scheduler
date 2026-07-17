@@ -1,74 +1,121 @@
 # 🌱 Adaptive Green Datacenter Scheduler
 
-> AI-driven renewable-aware scheduling for distributed datacenters using greedy and NSGA-II-inspired optimization.
+> **Adaptive Renewable-Powered Datacenter Scheduling Using NSGA-II and Battery-Aware Energy Harvesting**
 
-This repository implements an intelligent scheduling framework for cloud datacenters that considers solar energy, wind energy, battery availability, and workload demand to reduce reliance on grid electricity and improve renewable utilization. The project is designed for research, simulation, and deployment using Flask, React, Docker, and Kubernetes.
+An AI-driven cloud scheduling framework that intelligently distributes workloads across geographically distributed datacenters based on renewable energy availability. The system minimizes grid energy consumption, maximizes renewable energy utilization, and provides explainable scheduling decisions using a multi-objective NSGA-II-inspired optimization algorithm.
+
+---
 
 ## 📌 Overview
 
-Modern datacenters consume substantial energy and contribute significantly to operational cost and carbon emissions. This project explores a renewable-aware scheduling approach that dynamically allocates workloads across datacenters based on available green energy resources.
+Modern cloud datacenters consume enormous amounts of electricity, leading to high operational costs and increased carbon emissions. This project introduces a renewable-aware scheduling framework that dynamically allocates workloads using:
 
-The system combines:
+* ☀️ Solar Energy
+* 🌬 Wind Energy
+* 🔋 Battery Storage
+* ⚡ Real-time Workload Demand
 
-- ☀️ Solar energy awareness
-- 🌬 Wind energy awareness
-- 🔋 Battery availability
-- ⚡ Real-time workload demand
-- 🧠 Explainable scheduling decisions
+Two scheduling algorithms are implemented and compared:
 
-Two scheduling strategies are demonstrated:
+* Greedy Scheduler (Baseline)
+* NSGA-II Inspired Multi-objective Scheduler
 
-- Greedy scheduling baseline
-- NSGA-II-inspired multi-objective scheduling
+The framework demonstrates how intelligent scheduling can significantly reduce dependence on fossil-fuel-based grid energy while maintaining service quality.
+
+---
 
 ## 🚀 Features
 
-- Renewable-aware workload scheduling
-- Battery-aware energy harvesting logic
-- Multi-objective optimization inspired by NSGA-II
-- Flask-based REST API services
-- React dashboard for visualization
-- LSTM-based renewable energy prediction service
-- Dockerized microservices
-- Kubernetes deployment manifests
-- Explainable AI-style scheduling insights
+* Renewable-aware workload scheduling
+* Battery-aware energy harvesting
+* Multi-objective optimization using NSGA-II principles
+* Greedy scheduling baseline
+* LSTM-based renewable energy prediction service
+* Flask REST APIs
+* React dashboard
+* Explainable AI-style scheduling insights
+* Dockerized microservices
+* Kubernetes deployment support
+* Performance comparison between scheduling algorithms
 
-## 🏗 Architecture
+---
 
-The repository is organized as a set of microservices:
+## 🏗 System Architecture
 
-- Energy API: exposes simulated renewable availability by datacenter
-- Predictor service: predicts future renewable generation using a trained model
-- Scheduler service: assigns workloads to the most suitable node based on energy score
-- Dashboard: visualizes node conditions and scheduling decisions
-- Kubernetes manifests: deploy the services in a cluster environment
+```
+ Renewable Sources
+ (Solar | Wind | Battery)
+            │
+            ▼
+    Data Collection Layer
+      (Flask REST APIs)
+            │
+            ▼
+      Scheduler Engine
+ ┌─────────────────────────┐
+ │  Greedy Scheduler       │
+ │  NSGA-II Scheduler      │
+ └─────────────────────────┘
+            │
+            ▼
+ Workload Allocation Engine
+            │
+            ▼
+ React Dashboard + Explainable AI
+```
 
-## 🧰 Technologies Used
+---
 
-- Python
-- Flask
-- React.js
-- Docker
-- Kubernetes / Minikube
-- TensorFlow / Keras
-- Joblib
-- Recharts
-- Bootstrap
+## ⚙ Technologies Used
+
+| Technology            | Purpose                    |
+| ---------------------- | --------------------------- |
+| Python                 | Backend services            |
+| Flask                  | REST APIs                   |
+| React.js               | Dashboard                   |
+| TensorFlow / Keras     | Renewable energy prediction |
+| Docker                 | Containerization             |
+| Kubernetes (Minikube)  | Orchestration                |
+| NSGA-II                | Multi-objective scheduling  |
+| Bootstrap              | UI                           |
+| Recharts               | Visualization                |
+
+---
 
 ## 📂 Project Structure
 
-```text
+```
 adaptive-green-datacenter-scheduler
-├── dashboard/
-│   ├── Dockerfile
-│   ├── package.json
-│   └── src/
-├── data/
-│   └── solar_weather.csv
+│
 ├── energy_api/
 │   ├── app.py
+│   ├── energy_api.py
 │   ├── Dockerfile
-│   └── energy_api.py
+│   └── requirements.txt
+│
+├── scheduler/
+│   ├── green_scheduler.py
+│   ├── Dockerfile
+│   └── requirements.txt
+│
+├── predictor/
+│   ├── predictor_service.py
+│   ├── Dockerfile
+│   └── requirements.txt
+│
+├── train/
+│   ├── train_lstm.py
+│   └── requirements-train.txt
+│
+├── dashboard/
+│   ├── src/
+│   ├── public/
+│   ├── Dockerfile
+│   └── package.json
+│
+├── data/
+│   └── solar_weather.csv
+│
 ├── k8s/
 │   ├── dashboard-deploy.yaml
 │   ├── energy-api-deploy.yaml
@@ -76,33 +123,88 @@ adaptive-green-datacenter-scheduler
 │   ├── predictor-deploy.yaml
 │   ├── rbac.yaml
 │   └── sample-pod.yaml
-├── predictor/
-│   ├── Dockerfile
-│   ├── energy_predictor.h5
-│   ├── predictor_service.py
-│   ├── requirements.txt
-│   └── scaler.save
-├── scheduler/
-│   ├── Dockerfile
-│   ├── green_scheduler.py
-│   └── requirements.txt
-├── train/
-│   ├── requirements-train.txt
-│   └── train_lstm.py
-├── package.json
+│
 └── README.md
 ```
 
-## ⚙ Setup and Run
+---
 
-### 1. Clone the repository
+## 🧠 Scheduling Algorithms
+
+### Greedy Scheduler
+
+* Allocates renewable energy immediately.
+* Simple and fast.
+* Time Complexity: **O(N)**
+
+**Advantages**
+
+* Low computational overhead
+* Easy to implement
+* Suitable for real-time systems
+
+### NSGA-II Inspired Scheduler
+
+Optimizes multiple objectives simultaneously:
+
+* Maximize renewable energy usage
+* Minimize grid energy consumption
+* Maximize load satisfaction
+* Improve battery utilization
+
+**Advantages**
+
+* Better global optimization
+* Balanced resource allocation
+* Explainable scheduling decisions
+* Higher renewable coverage
+
+---
+
+## 📊 Performance Metrics
+
+The framework evaluates:
+
+* Renewable Energy Utilization
+* Grid Energy Consumption
+* Renewable Coverage Ratio
+* Battery Utilization
+* Carbon Emission Reduction
+* Workload Satisfaction
+
+---
+
+## 🌍 Explainable AI
+
+Each scheduling decision is accompanied by an explanation such as:
+
+> **Datacenter A** received higher workload because of high solar generation (220W), sufficient battery charge (82%), and low workload demand, resulting in a higher optimization score.
+
+---
+
+## 📈 Dashboard
+
+The dashboard provides:
+
+* Renewable Energy Distribution
+* Solar vs Wind Comparison
+* Battery Levels
+* Workload Allocation
+* Greedy vs NSGA-II Comparison
+* Explainable AI Insights
+
+---
+
+## 🐳 Running the Project
+
+### Clone Repository
 
 ```bash
 git clone https://github.com/Abhi-420bytes/adaptive-green-datacenter-scheduler.git
 cd adaptive-green-datacenter-scheduler
 ```
 
-### 2. Backend services
+### Energy API
 
 ```bash
 cd energy_api
@@ -110,7 +212,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Run the predictor service in another terminal:
+### Predictor Service
 
 ```bash
 cd predictor
@@ -118,7 +220,7 @@ pip install -r requirements.txt
 python predictor_service.py
 ```
 
-### 3. Scheduler service
+### Scheduler Service
 
 ```bash
 cd scheduler
@@ -126,7 +228,7 @@ pip install -r requirements.txt
 python green_scheduler.py
 ```
 
-### 4. Dashboard
+### Dashboard
 
 ```bash
 cd dashboard
@@ -134,9 +236,7 @@ npm install
 npm start
 ```
 
-## 🐳 Docker
-
-Each service has its own Dockerfile and can be built individually.
+### Docker
 
 ```bash
 docker build -t energy-api ./energy_api
@@ -145,23 +245,45 @@ docker build -t green-scheduler ./scheduler
 docker build -t dashboard ./dashboard
 ```
 
-## ☸ Kubernetes
-
-The repository includes deployment manifests under the k8s folder.
+### Kubernetes
 
 ```bash
 kubectl apply -f k8s/
 ```
 
-## 📊 Research Motivation
+---
 
-This project is intended for academic and applied research into green-aware cloud computing. It demonstrates how renewable energy-aware scheduling can reduce grid consumption, improve sustainability, and offer explainable allocation decisions.
+## 📌 Future Enhancements
+
+* Real renewable energy API integration
+* Improved LSTM-based renewable energy prediction
+* Live workload migration across clusters
+* Battery degradation modeling
+* Carbon intensity-aware scheduling
+* Reinforcement Learning-based scheduler
+* Multi-cloud deployment support
+
+---
+
+## 📖 Research Motivation
+
+Cloud datacenters account for a significant share of global electricity consumption. This project explores how renewable-aware intelligent scheduling can reduce operational costs and carbon emissions while maintaining service performance through AI-based optimization.
+
+---
 
 ## 👨‍💻 Authors
 
-- Challa Abhiram
-- Rao Snehin
-- Akhil Kuchibhotla
+**Challa Abhiram**
+B.Tech Artificial Intelligence Engineering
+Amrita Vishwa Vidyapeetham
+
+**Rao Snehin**
+Amrita Vishwa Vidyapeetham
+
+**Akhil Kuchibhotla**
+Amrita Vishwa Vidyapeetham
+
+---
 
 ## 📜 License
 
